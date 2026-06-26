@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Optimization Strategies</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f5f4f0;
+    color: #1a1a18;
+    padding: 32px 24px;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #1a1a18;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #73726c;
+    margin-bottom: 28px;
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    font-size: 12px;
+    color: #73726c;
+    align-items: center;
+  }
+  .legend strong { color: #1a1a18; font-size: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 20px;
+  }
+  .badge-tokens  { background: #e6f1fb; color: #185fa5; }
+  .badge-cost    { background: #eaf3de; color: #3b6d11; }
+  .badge-latency { background: #faeeda; color: #854f0b; }
+  .section { margin-bottom: 28px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    border-bottom: 0.5px solid #d3d1c7;
+    padding-bottom: 8px;
+  }
+  .section-title { font-size: 15px; font-weight: 500; color: #1a1a18; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .dot-blue   { background: #378ADD; }
+  .dot-green  { background: #639922; }
+  .dot-amber  { background: #BA7517; }
+  .dot-purple { background: #7F77DD; }
+  .dot-teal   { background: #1D9E75; }
+  .dot-coral  { background: #D85A30; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: #fff;
+    border: 0.5px solid #d3d1c7;
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: border-color .15s, background .15s;
+  }
+  .card:hover { border-color: #888780; background: #f5f4f0; }
+  .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a1a18;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-desc { font-size: 12px; color: #73726c; line-height: 1.55; }
+  .impact { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+  .footer { font-size: 11px; color: #b4b2a9; margin-top: 4px; }
+
+  @media (prefers-color-scheme: dark) {
+    body { background: #1c1c1a; color: #e2e0d6; }
+    h1 { color: #e2e0d6; }
+    .subtitle { color: #888780; }
+    .legend { color: #888780; }
+    .legend strong { color: #e2e0d6; }
+    .section-title { color: #e2e0d6; }
+    .section-header { border-color: #444441; }
+    .card { background: #2c2c2a; border-color: #444441; }
+    .card:hover { background: #3a3a37; border-color: #888780; }
+    .card-title { color: #e2e0d6; }
+    .card-desc { color: #888780; }
+    .badge-tokens  { background: #0c447c; color: #b5d4f4; }
+    .badge-cost    { background: #27500a; color: #c0dd97; }
+    .badge-latency { background: #633806; color: #fac775; }
+    .footer { color: #5f5e5a; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Agentic optimization strategies</h1>
+<p class="subtitle">Strategies to reduce tokens, cost, and latency in LLM-powered agentic solutions</p>
+
+<div class="legend">
+  <strong>Impacts:</strong>
+  <span class="legend-item"><span class="badge badge-tokens">tokens</span> token usage</span>
+  <span class="legend-item"><span class="badge badge-cost">cost</span> spend</span>
+  <span class="legend-item"><span class="badge badge-latency">latency</span> response time</span>
+</div>
+
+<!-- 1. Prompt optimization -->
+<div class="section">
+  <div class="section-header">
+    <span class="dot dot-blue"></span>
+    <span class="section-title">Prompt optimization</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-title"><span class="dot dot-blue"></span>Prompt compression &amp; summarization</div>
+      <div class="card-desc">Summarize or truncate conversation history instead of passing full transcripts. Use rolling summaries for long contexts.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-blue"></span>Lean system prompts</div>
+      <div class="card-desc">Remove redundant instructions, verbose formatting rules, and unused examples. Every token in the system prompt is paid on every request.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-blue"></span>Zero-shot when possible</div>
+      <div class="card-desc">Avoid injecting many examples if the model can reason zero-shot. Only add examples for tasks with high error rates.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-blue"></span>Request structured output</div>
+      <div class="card-desc">Ask for JSON or a specific schema directly. Avoids verbose prose, easier parsing, fewer retry loops.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-latency">latency</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Context management -->
+<div class="section">
+  <div class="section-header">
+    <span class="dot dot-purple"></span>
+    <span class="section-title">Context window management</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-title"><span class="dot dot-purple"></span>RAG over full context injection</div>
+      <div class="card-desc">Retrieve only the relevant chunks from a knowledge base instead of stuffing the entire document into the context.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-purple"></span>Context pruning</div>
+      <div class="card-desc">Evict old or low-relevance turns from the message history as the conversation grows. Keep only what's needed for the next step.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-purple"></span>Prompt caching</div>
+      <div class="card-desc">Cache static portions of the prompt (system instructions, tool definitions) across requests. Anthropic's cache_control dramatically reduces repeated input costs.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-purple"></span>Summarize tool results</div>
+      <div class="card-desc">Before feeding a tool's output back to the model, condense it. A 200-line API response can become a 5-line summary.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Model selection -->
+<div class="section">
+  <div class="section-header">
+    <span class="dot dot-teal"></span>
+    <span class="section-title">Model selection &amp; routing</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-title"><span class="dot dot-teal"></span>Model routing by task complexity</div>
+      <div class="card-desc">Use small/cheap models (Haiku) for simple classification or extraction tasks. Reserve large models (Opus) for complex reasoning steps only.</div>
+      <div class="impact"><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-teal"></span>Speculative / draft models</div>
+      <div class="card-desc">Use a fast small model to draft tokens, verified by the large model. Significant latency wins for generation-heavy tasks.</div>
+      <div class="impact"><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-teal"></span>Fine-tuned smaller models</div>
+      <div class="card-desc">For narrow, repetitive tasks, a fine-tuned small model can match large-model quality at a fraction of the cost and latency.</div>
+      <div class="impact"><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Agent architecture -->
+<div class="section">
+  <div class="section-header">
+    <span class="dot dot-amber"></span>
+    <span class="section-title">Agent architecture patterns</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-title"><span class="dot dot-amber"></span>Parallelize independent steps</div>
+      <div class="card-desc">Run concurrent tool calls and sub-agents in parallel instead of sequentially. Cuts wall-clock time proportionally to the number of independent branches.</div>
+      <div class="impact"><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-amber"></span>Early stopping &amp; short-circuits</div>
+      <div class="card-desc">Add confidence checks or rule-based filters before invoking the LLM. Skip expensive model calls when a simpler condition can answer the question.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-amber"></span>Explicit planning step</div>
+      <div class="card-desc">Have the agent produce a plan before executing. Avoids redundant tool calls caused by the model "exploring" without direction.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-amber"></span>Iteration budgets</div>
+      <div class="card-desc">Set hard limits on the number of agent loops, tool calls per task, and total context size. Prevents runaway loops from ballooning costs.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-amber"></span>Hierarchical decomposition</div>
+      <div class="card-desc">An orchestrator agent breaks work into subtasks dispatched to specialized sub-agents. Each agent sees only the context it needs.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. Tool design -->
+<div class="section">
+  <div class="section-header">
+    <span class="dot dot-coral"></span>
+    <span class="section-title">Tool &amp; function design</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-title"><span class="dot dot-coral"></span>Concise tool definitions</div>
+      <div class="card-desc">Tool schemas and descriptions are injected every request. Keep descriptions tight and parameter names self-explanatory to cut definition overhead.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-coral"></span>Tool batching</div>
+      <div class="card-desc">Design tools that accept lists of inputs rather than single values. One call for 10 records instead of 10 sequential LLM loops.</div>
+      <div class="impact"><span class="badge badge-latency">latency</span><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-coral"></span>Dynamic tool exposure</div>
+      <div class="card-desc">Only inject the tools relevant to the current agent phase. A research step doesn't need code execution tools and vice versa.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Infrastructure -->
+<div class="section">
+  <div class="section-header">
+    <span class="dot dot-green"></span>
+    <span class="section-title">Infrastructure &amp; delivery</span>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-title"><span class="dot dot-green"></span>Streaming</div>
+      <div class="card-desc">Stream tokens to the user as they're generated. Dramatically reduces time-to-first-token perceived latency even if total generation time is unchanged.</div>
+      <div class="impact"><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-green"></span>Semantic response caching</div>
+      <div class="card-desc">Cache completed responses to semantically similar queries. A vector similarity check against prior requests avoids re-running the same LLM call.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-green"></span>Batch API for async workloads</div>
+      <div class="card-desc">Use batch inference endpoints for non-real-time tasks. Anthropic's Batch API offers up to 50% cost reduction at the expense of higher latency.</div>
+      <div class="impact"><span class="badge badge-cost">cost</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot dot-green"></span>Output length control</div>
+      <div class="card-desc">Set tight max_tokens limits and instruct the model to be concise. Output tokens cost the same as input but also drive generation latency linearly.</div>
+      <div class="impact"><span class="badge badge-tokens">tokens</span><span class="badge badge-cost">cost</span><span class="badge badge-latency">latency</span></div>
+    </div>
+  </div>
+</div>
+
+<p class="footer">Agentic optimization strategies — tokens · cost · latency</p>
+
+</body>
+</html>
